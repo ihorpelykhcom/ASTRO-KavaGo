@@ -1,0 +1,39 @@
+---
+/**
+ * Selected product summary card inside CheckoutModal
+ */
+---
+
+<div class="mb-6 flex items-center gap-4 rounded-2xl border border-[#8A4B29]/15 bg-[#EDE3D5] p-4">
+  <div
+    id="modal-prod-img-wrap"
+    class="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#2C1810] p-2 shadow-inner"
+  >
+    <img
+      id="modal-prod-img"
+      src="/images/kava-classic-pack.webp"
+      alt="Обрана кава Kava & Go"
+      class="max-h-full w-auto object-contain"
+    />
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <h4
+      id="modal-prod-name"
+      class="font-display line-clamp-2 text-sm font-extrabold leading-snug text-[#1E140F] sm:text-base"
+    >
+      Kava &amp; Go Classic
+    </h4>
+    <p id="modal-prod-sub" class="mt-0.5 truncate text-xs font-semibold text-[#6E5849]">
+      250 г · 100% арабіка
+    </p>
+    <div class="mt-1.5 flex items-baseline gap-2 tabular-nums">
+      <span id="modal-prod-price" class="font-display text-lg font-extrabold text-[#8A4B29]">
+        275 ₴
+      </span>
+      <span id="modal-prod-orig-price" class="text-xs font-semibold text-[#6E5849] line-through">
+        320 ₴
+      </span>
+    </div>
+  </div>
+</div>

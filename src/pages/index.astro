@@ -13,85 +13,82 @@ import CheckoutModal from '../components/CheckoutModal.astro';
 import { PRODUCTS } from '../lib/products';
 import { FAQS } from '../lib/faqs';
 
+const SITE_URL = 'https://kavago.ua';
 const products = Object.values(PRODUCTS);
 
 const schemaGraph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'CafeOrCoffeeShop',
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: 'Kava & Go',
+      inLanguage: 'uk-UA',
+    },
+    {
+      '@type': 'CafeOrCoffeeShop',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Kava & Go',
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}/images/hero-coffee-cup.webp`,
       description:
-        'Кавовий бренд: 100% спешелті-арабіка Q 84+ свіжого обсмажування, кава з собою, дріп-пакети та зерно з помелом під ваш спосіб приготування.',
-      image: '/images/header-images.png',
-      servesCuisine: 'Coffee',
-      priceRange: '₴'
+        'Кавовий бренд: 100% спешелті-арабіка Q 84+ свіжого обсмаження, кава з собою, дріп-пакети та зерно з помелом під ваш спосіб приготування.',
+      servesCuisine: 'Specialty Coffee',
+      priceRange: '₴₴',
     },
     ...products.map((p) => ({
       '@type': 'Product',
       name: p.title,
-      image: p.image,
+      image: `${SITE_URL}${p.image}`,
       description: p.description,
+      sku: p.id,
       brand: { '@type': 'Brand', name: 'Kava & Go' },
       weight: {
         '@type': 'QuantitativeValue',
         value: 250,
-        unitCode: 'GRM'
+        unitCode: 'GRM',
       },
       offers: {
         '@type': 'Offer',
+        url: `${SITE_URL}/#products`,
         price: p.price,
         priceCurrency: 'UAH',
-        availability: 'https://schema.org/InStock'
-      }
+        availability: 'https://schema.org/InStock',
+      },
     })),
     {
       '@type': 'FAQPage',
       mainEntity: FAQS.map((f) => ({
         '@type': 'Question',
         name: f.question,
-        acceptedAnswer: { '@type': 'Answer', text: f.answer }
-      }))
-    }
-  ]
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
 };
 ---
 
 <Layout
-  title="Кава в зернах та дріп-пакети — Kava & Go | Свіже обсмажування"
-  description="100% спешелті-арабіка Q 84+ свіжого обсмажування. Зерно на вибір помелу, дріп-пакети та кава з собою. Доставка Новою Поштою 1-2 дні, знижка 15% на перше замовлення."
+  title="Кава в зернах та дріп-пакети — Kava & Go | Свіже обсмаження"
+  description="100% спешелті-арабіка Q 84+ свіжого обсмаження. Зерно на вибір помелу, дріп-пакети та кава з собою. Доставка Новою Поштою 1–2 дні по Україні."
+  canonicalPath="/"
 >
+  <Header brandName="Kava & Go" />
+
   <main class="min-h-screen w-full bg-[#F7F2EB]">
-    <!-- Top Hero Wrap: Header + Hero -->
-    <div class="w-full bg-[#F7F2EB] flex flex-col justify-start md:justify-between md:min-h-screen overflow-x-hidden select-none relative font-sans gap-2 sm:gap-4 md:gap-0">
-      <Header brandName="Kava & Go" />
-      <Hero />
-    </div>
-
-    <!-- Products Showcase (Specialty Coffee Blends & Single Origins) -->
+    <Hero />
     <ProductShowcase />
-
-    <!-- 3D Coffee Video Showcase with Brewing Metrics -->
     <VideoBanner />
-
-    <!-- About Us Section with Video Player -->
     <AboutUs />
-
-    <!-- Infinite Marquee with Overflowing Graphic -->
     <MarqueeBanner />
-
-    <!-- Customer Reviews / Testimonials -->
     <Testimonials />
-
-    <!-- FAQ Accordion -->
     <FAQ />
-
-    <!-- Newsletter & Footer -->
-    <Footer brandName="Kava & Go" />
-
-    <!-- Fast Checkout & PayMock Payment Modal -->
-    <CheckoutModal />
   </main>
 
-  <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  <Footer brandName="Kava & Go" />
+  <CheckoutModal />
+
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
 </Layout>

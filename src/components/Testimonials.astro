@@ -2,68 +2,65 @@
 interface Review {
   quote: string;
   author: string;
+  city: string;
+  product: string;
   bgColor: string;
-  quoteColor: string;
 }
 
 const reviews: Review[] = [
   {
-    quote: "ІДЕАЛЬНИЙ БАЛАНС СМАКУ ТА ГУСТА КРЕМА.",
-    author: "Андрій, Київ",
-    bgColor: "#8A4325", // Rich Cinnamon Terracotta
-    quoteColor: "#6B3016",
+    quote: 'Ідеальний баланс смаку та густа крема. Вранці готую у гейзері — аромат на всю кухню.',
+    author: 'Андрій К.',
+    city: 'Київ',
+    product: 'Kava & Go Classic',
+    bgColor: '#8A4325',
   },
   {
-    quote: "ДРІП-ПАКЕТИ ВРЯТУВАЛИ МІЙ РАНОК У ДОРОЗІ!",
-    author: "Марія, Львів",
-    bgColor: "#314436", // Deep Specialty Roast Green
-    quoteColor: "#202E24",
+    quote: 'Дріп-пакети врятували мій ранок у дорозі. Зручно заварити чисту спешелті-каву за 2 хвилини.',
+    author: 'Марія Л.',
+    city: 'Львів',
+    product: 'Дріп-пакети',
+    bgColor: '#314436',
   },
   {
-    quote: "НЕЙМОВІРНИЙ АРОМАТ ТА БЕЗДОГАННИЙ СЕРВІС.",
-    author: "Олена, Одеса",
-    bgColor: "#C27838", // Warm Caramel Amber
-    quoteColor: "#995A22",
+    quote: 'Неймовірний теплий аромат фундука без приторної солодкості. Замовляю вже третю пачку поспіль.',
+    author: 'Олена М.',
+    city: 'Одеса',
+    product: 'Kava & Go Hazelnut',
+    bgColor: '#A6632E',
   },
 ];
 ---
 
-<section class="w-full bg-[#F7F2EB] pt-0 pb-8 md:py-0 -mt-6 md:mt-0 relative z-20 overflow-x-auto select-none scrollbar-none">
-  <div class="flex justify-start md:justify-center overflow-x-auto snap-x snap-mandatory px-4 md:px-0 gap-3 md:gap-0 min-w-max md:min-w-0 items-stretch">
+<section
+  aria-label="Відгуки покупців"
+  class="relative z-20 w-full bg-[#F7F2EB]"
+>
+  <h2 class="sr-only">Відгуки покупців про каву Kava &amp; Go</h2>
+  <div class="grid w-full grid-cols-1 md:grid-cols-3">
     {reviews.map((rev) => (
-      <div
-        class="w-[88vw] sm:w-[420px] md:w-[480px] h-auto shrink-0 snap-center rounded-2xl md:rounded-none p-6 sm:p-8 md:p-10 flex flex-col justify-between relative overflow-hidden shadow-sm md:shadow-none transition-transform duration-300 md:hover:brightness-105 gap-6 sm:gap-8"
+      <article
+        class="flex min-h-[250px] flex-col justify-between gap-8 p-7 text-[#FFF8ED] sm:p-9 lg:min-h-[280px] lg:p-11 xl:p-12"
         style={`background-color: ${rev.bgColor};`}
       >
-        <!-- Top Row: 5 Gold Stars & Giant Quotation Mark -->
-        <div class="w-full flex items-center justify-between z-10">
-          <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="space-y-4">
+          <div class="flex items-center gap-1" aria-label="Оцінка 5 з 5">
             {Array.from({ length: 5 }).map(() => (
-              <svg viewBox="0 0 24 24" fill="#FCE3BA" class="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 drop-shadow-xs">
-                <path d="M12 1.5l3.09 6.26L22 8.77l-5 4.87 1.18 6.88L12 17.27l-6.18 3.25L7 13.64l-5-4.87 6.91-1.01L12 1.5z"></path>
+              <svg viewBox="0 0 24 24" fill="#FCE3BA" class="size-4.5" aria-hidden="true">
+                <path d="M12 1.5l3.09 6.26L22 8.77l-5 4.87 1.18 6.88L12 17.27l-6.18 3.25L7 13.64l-5-4.87 6.91-1.01L12 1.5z" />
               </svg>
             ))}
           </div>
-          <div style={`color: ${rev.quoteColor}; font-size: clamp(52px, 12vw, 84px); font-family: 'Rammetto One', cursive, sans-serif; line-height: 0.8; user-select: none;`}>
-            "
-          </div>
-        </div>
-
-        <!-- Review Quote (Height driven strictly by text content) -->
-        <div class="w-full max-w-[422px] pb-2 sm:pb-4">
-          <h3
-            style="color: #FFF8ED; font-family: 'Rammetto One', cursive, sans-serif; font-size: clamp(24px, 3.2vw, 42px); font-style: normal; font-weight: 400; line-height: 1.18; text-transform: uppercase; word-break: break-word;"
-          >
-            {rev.quote}
-          </h3>
-          <p
-            class="mt-3 sm:mt-4 uppercase tracking-wider"
-            style="color: rgba(255, 248, 237, 0.75); font-family: 'Fuzzy Bubbles', cursive, sans-serif; font-size: 13px; font-weight: 700; margin: 0;"
-          >
-            {rev.author}
+          <p class="max-w-[34ch] text-lg font-bold leading-snug text-[#FFF8ED] sm:text-xl">
+            «{rev.quote}»
           </p>
         </div>
-      </div>
+
+        <footer class="flex items-center justify-between gap-3 border-t border-white/15 pt-4 text-xs font-semibold text-[#FFF8ED]/80">
+          <span>{rev.author}, {rev.city}</span>
+          <span>{rev.product}</span>
+        </footer>
+      </article>
     ))}
   </div>
 </section>

@@ -3,168 +3,109 @@ import { PRODUCTS } from '../lib/products';
 
 const classic = PRODUCTS['kava-and-go-classic'];
 const hazelnut = PRODUCTS['kava-and-go-hazelnut'];
+const items = [
+  { product: classic, imageFirstDesktop: true },
+  { product: hazelnut, imageFirstDesktop: false },
+];
 ---
 
-<section id="products" class="w-full bg-[#F7F2EB] overflow-hidden">
-  <div class="w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden">
-    <!-- Product 1: Kava & Go Classic -->
-    <!-- Image Card -->
-    <div class="bg-[#2C1810] min-h-[380px] sm:min-h-[480px] lg:min-h-[640px] flex items-center justify-center p-6 sm:p-8 lg:p-12 overflow-hidden relative group cursor-pointer">
-      <img
-        alt="Кава в зернах Kava & Go Classic 100% Arabica"
-        class="max-h-[360px] sm:max-h-[460px] lg:max-h-[580px] w-auto object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-500"
-        src="/images/1st-image.png"
-      />
-      <!-- Hover Overlay on Desktop -->
-      <div class="absolute inset-0 hidden md:flex items-center justify-center pointer-events-none bg-black/30 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
+<section id="products" class="w-full bg-[#F7F2EB]">
+  <div class="grid w-full grid-cols-1 lg:grid-cols-2">
+    {items.map(({ product, imageFirstDesktop }) => (
+      <>
+        <!-- Image Panel -->
         <button
-          data-buy-product="kava-and-go-classic"
-          class="pointer-events-auto px-8 py-4 rounded-full shadow-2xl flex items-center gap-2.5 transition-transform duration-140 font-normal uppercase tracking-wider transform scale-95 group-hover:scale-100 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 cursor-pointer relative overflow-visible"
-          style="background-color: #8A4B29; color: #F7F2EB; font-family: 'Rammetto One', cursive, sans-serif; font-size: 16px; border: none; transition-timing-function: var(--ease-out);"
+          type="button"
+          data-buy-product={product.id}
+          aria-label={`Замовити ${product.name}`}
+          class:list={[
+            'group relative flex min-h-[380px] cursor-pointer items-center justify-center overflow-hidden border-0 p-8 sm:min-h-[480px] sm:p-12 lg:min-h-[640px] lg:p-14',
+            !imageFirstDesktop && 'lg:order-4',
+          ]}
+          style={`background-color: ${product.imageBg};`}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag text-white">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-            <path d="M3 6h18"></path>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          ЗАМОВИТИ ЗЕРНО
+          <img
+            src={product.image}
+            alt={product.title}
+            class="max-h-[360px] w-auto object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-[1.04] sm:max-h-[460px] lg:max-h-[540px]"
+            style="transition-timing-function: var(--ease-out);"
+            loading="lazy"
+          />
         </button>
-      </div>
-    </div>
 
-    <!-- Details Card -->
-    <div class="bg-[#EDE3D5] min-h-[400px] lg:min-h-[640px] flex flex-col justify-center p-6 sm:p-10 lg:p-16 overflow-hidden">
-      <div class="flex flex-col gap-6 sm:gap-8">
-        <div style="color: #8A4B29; font-family: 'Fuzzy Bubbles', cursive, sans-serif; font-size: clamp(14px, 3.5vw, 17px); font-style: normal; font-weight: 700; line-height: normal; text-transform: uppercase;">
-          {classic.tagline}
-        </div>
-        <h2
-          class="max-w-[639px] uppercase tracking-normal"
-          style="width: 100%; max-width: 639px; color: #8A4B29; font-family: 'Rammetto One', cursive, sans-serif; font-size: clamp(30px, 5.2vw, 68px); font-style: normal; font-weight: 400; line-height: 1.05;"
+        <!-- Details Panel -->
+        <div
+          class:list={[
+            'flex min-h-[400px] flex-col justify-center bg-[#EDE3D5] p-6 sm:p-10 lg:min-h-[640px] lg:p-14 xl:p-20',
+            !imageFirstDesktop && 'lg:order-3',
+          ]}
         >
-          {classic.name}
-        </h2>
-        
-        <p class="text-[#4A2E1E] text-base sm:text-lg leading-relaxed max-w-[560px]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">
-          {classic.description}
-        </p>
+          <div class="mx-auto flex w-full max-w-xl flex-col gap-6">
+            <div class="space-y-3">
+              <p
+                class="text-xs font-extrabold uppercase tracking-[0.12em] sm:text-sm"
+                style={`color: ${product.accentColor};`}
+              >
+                {product.tagline}
+              </p>
+              <h2
+                class="font-display text-3xl font-extrabold uppercase leading-[1.06] sm:text-4xl xl:text-5xl"
+                style={`color: ${product.accentColor};`}
+              >
+                {product.name}
+              </h2>
+            </div>
 
-        <!-- Product Specs matching the exact package badges -->
-        <div class="w-full flex flex-wrap items-center gap-3 sm:gap-4 md:gap-5">
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#8A4B29]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="font-normal text-sm sm:text-base leading-tight text-[#2B1810]" style="font-family: 'Rammetto One', cursive, sans-serif;">Medium</span>
-            <span class="text-[9px] sm:text-[10px] font-bold text-[#8A4B29]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Обсмажка</span>
-          </div>
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#8A4B29]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="font-normal text-base sm:text-lg leading-tight text-[#2B1810]" style="font-family: 'Rammetto One', cursive, sans-serif;">100%</span>
-            <span class="text-[9px] sm:text-[10px] font-bold text-[#8A4B29]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Арабіка</span>
-          </div>
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#8A4B29]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="text-[10px] sm:text-[11px] font-bold text-[#2B1810] leading-tight" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Без<br />домішок</span>
-            <span class="text-[8px] sm:text-[9px] font-bold text-[#8A4B29]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Склад</span>
-          </div>
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#8A4B29]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="font-normal text-base sm:text-lg leading-tight text-[#2B1810]" style="font-family: 'Rammetto One', cursive, sans-serif;">250г</span>
-            <span class="text-[9px] sm:text-[10px] font-bold text-[#8A4B29]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Вага</span>
+            <p
+              class="max-w-[54ch] text-base leading-relaxed sm:text-[1.05rem]"
+              style={`color: ${product.descriptionColor};`}
+            >
+              {product.description}
+            </p>
+
+            <!-- Specs Grid -->
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {product.specs.map((spec) => (
+                <div class="rounded-2xl border border-[#1E140F]/8 bg-[#FAF6F0] px-3.5 py-3">
+                  <span class="block text-[11px] font-semibold text-[#6E5849]">
+                    {spec.label}
+                  </span>
+                  <strong class="mt-0.5 block text-sm font-extrabold text-[#1E140F]">
+                    {spec.value}
+                  </strong>
+                </div>
+              ))}
+            </div>
+
+            <!-- Visible Price & Primary Action -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#1E140F]/10 pt-5">
+              <div class="flex items-baseline gap-2.5 tabular-nums">
+                <strong
+                  class="font-display text-2xl font-extrabold sm:text-3xl"
+                  style={`color: ${product.accentColor};`}
+                >
+                  {product.price} ₴
+                </strong>
+                {product.originalPrice && (
+                  <span class="text-sm font-semibold text-[#6E5849] line-through">
+                    {product.originalPrice} ₴
+                  </span>
+                )}
+                <span class="text-xs font-semibold text-[#6E5849]">/ {product.weight}</span>
+              </div>
+
+              <button
+                type="button"
+                data-buy-product={product.id}
+                class="inline-flex h-12 cursor-pointer items-center justify-center rounded-xl border-0 px-7 text-sm font-bold text-white shadow-sm transition-[transform,opacity] duration-150 hover:opacity-92 active:scale-[0.97]"
+                style={`background-color: ${product.accentColor}; transition-timing-function: var(--ease-out);`}
+              >
+                Замовити зерно
+              </button>
+            </div>
           </div>
         </div>
-
-        <!-- Mobile-Only BUY NOW Button -->
-        <div class="flex md:hidden pt-2">
-          <button
-            data-buy-product="kava-and-go-classic"
-            class="w-full active:scale-95 py-3.5 px-6 rounded-xl shadow-md flex items-center justify-center gap-2.5 font-normal uppercase tracking-wider text-sm cursor-pointer transition-transform duration-120"
-            style="background-color: #8A4B29; color: #F7F2EB; font-family: 'Rammetto One', cursive, sans-serif; border: none; transition-timing-function: var(--ease-out);"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-              <path d="M3 6h18"></path>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            ЗАМОВИТИ ЗЕРНО
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Product 2: Kava & Go Hazelnut -->
-    <!-- Details Card (order-2 on mobile, order-1 on desktop) -->
-    <div class="bg-[#EDE3D5] min-h-[400px] lg:min-h-[640px] flex flex-col justify-center p-6 sm:p-10 lg:p-16 overflow-hidden order-2 md:order-1">
-      <div class="flex flex-col gap-6 sm:gap-8">
-        <div style="color: #4B6144; font-family: 'Fuzzy Bubbles', cursive, sans-serif; font-size: clamp(14px, 3.5vw, 17px); font-style: normal; font-weight: 700; line-height: normal; text-transform: uppercase;">
-          {hazelnut.tagline}
-        </div>
-        <h2
-          class="max-w-[639px] uppercase tracking-normal"
-          style="width: 100%; max-width: 639px; color: #4B6144; font-family: 'Rammetto One', cursive, sans-serif; font-size: clamp(30px, 5.2vw, 68px); font-style: normal; font-weight: 400; line-height: 1.05;"
-        >
-          {hazelnut.name}
-        </h2>
-
-        <p class="text-[#33412E] text-base sm:text-lg leading-relaxed max-w-[560px]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">
-          {hazelnut.description}
-        </p>
-        
-        <!-- Product Specs matching the exact package badges -->
-        <div class="w-full flex flex-wrap items-center gap-3 sm:gap-4 md:gap-5">
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#4B6144]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="font-normal text-sm sm:text-base leading-tight text-[#1F2E1B]" style="font-family: 'Rammetto One', cursive, sans-serif;">Medium</span>
-            <span class="text-[9px] sm:text-[10px] font-bold text-[#4B6144]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Обсмажка</span>
-          </div>
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#4B6144]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="text-[10px] sm:text-[11px] font-bold text-[#1F2E1B] leading-tight" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Фундук</span>
-            <span class="text-[8px] sm:text-[9px] font-bold text-[#4B6144]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Аромат</span>
-          </div>
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#4B6144]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="text-[10px] sm:text-[11px] font-bold text-[#1F2E1B] leading-tight" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Без<br />барвників</span>
-            <span class="text-[8px] sm:text-[9px] font-bold text-[#4B6144]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Склад</span>
-          </div>
-          <div class="flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#4B6144]/40 bg-[#F7F2EB] text-center p-1 shrink-0">
-            <span class="font-normal text-base sm:text-lg leading-tight text-[#1F2E1B]" style="font-family: 'Rammetto One', cursive, sans-serif;">250г</span>
-            <span class="text-[9px] sm:text-[10px] font-bold text-[#4B6144]" style="font-family: 'Fuzzy Bubbles', cursive, sans-serif;">Вага</span>
-          </div>
-        </div>
-
-        <!-- Mobile-Only BUY NOW Button -->
-        <div class="flex md:hidden pt-2">
-          <button
-            data-buy-product="kava-and-go-hazelnut"
-            class="w-full active:scale-95 py-3.5 px-6 rounded-xl shadow-md flex items-center justify-center gap-2.5 font-normal uppercase tracking-wider text-sm cursor-pointer transition-transform duration-120"
-            style="background-color: #4B6144; color: #F7F2EB; font-family: 'Rammetto One', cursive, sans-serif; border: none; transition-timing-function: var(--ease-out);"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-              <path d="M3 6h18"></path>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            ЗАМОВИТИ ЗЕРНО
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Image Card (order-1 on mobile, order-2 on desktop) -->
-    <div class="bg-[#33412E] min-h-[380px] sm:min-h-[480px] lg:min-h-[640px] flex items-center justify-center p-6 sm:p-8 lg:p-12 overflow-hidden order-1 md:order-2 relative group cursor-pointer">
-      <img
-        alt="Кава в зернах Kava & Go Hazelnut 100% Arabica з фундуком"
-        class="max-h-[360px] sm:max-h-[460px] lg:max-h-[580px] w-auto object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-500"
-        src="/images/2nd-image.png"
-      />
-      <!-- Hover Overlay on Desktop -->
-      <div class="absolute inset-0 hidden md:flex items-center justify-center pointer-events-none bg-black/30 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
-        <button
-          data-buy-product="kava-and-go-hazelnut"
-          class="pointer-events-auto px-8 py-4 rounded-full shadow-2xl flex items-center gap-2.5 transition-transform duration-140 font-normal uppercase tracking-wider transform scale-95 group-hover:scale-100 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 cursor-pointer relative overflow-visible"
-          style="background-color: #4B6144; color: #F7F2EB; font-family: 'Rammetto One', cursive, sans-serif; font-size: 16px; border: none; transition-timing-function: var(--ease-out);"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag text-white">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-            <path d="M3 6h18"></path>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          ЗАМОВИТИ ЗЕРНО
-        </button>
-      </div>
-    </div>
+      </>
+    ))}
   </div>
 </section>
